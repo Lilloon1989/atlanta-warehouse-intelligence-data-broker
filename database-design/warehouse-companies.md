@@ -13,16 +13,17 @@ The Warehouse Companies table stores one record for each company represented in 
 | Column | Data type | Key | Purpose |
 |---|---|---|---|
 | COMPANY_ID | INTEGER | Primary Key | Unique identifier for each company |
-| COMPANY_NAME | VARCHAR | — | Company's name |
-| COMPANY_WEBSITE | VARCHAR | — | Company's official website |
+| COMPANY_NAME | VARCHAR(100) | — | Company's name (maximum 100 characters) |
+| COMPANY_WEBSITE | VARCHAR(250) | — | Company's official website (maximum 250 characters) |
 | CREATED_DATE | DATE | — | Date the company record was created |
 | LAST_VERIFIED_DATE | DATE | — | Date the company information was last checked |
 
-**Note:** The maximum length for VARCHAR columns and the method for assigning integer IDs have not yet been selected. Those decisions will be made before implementation.
+**ID assignment:** `COMPANY_ID` will be assigned automatically by the database when a new company record is created. The exact implementation mechanism (identity column or sequence) will be selected when the target database platform and SQL syntax are finalized.
 
 ## 4. Key and Uniqueness Rules
 
 - `COMPANY_ID` is the primary key and must be unique.
+- `COMPANY_ID` is generated automatically by the database; users do not manually choose the next number.
 - `COMPANY_NAME` is not required to be unique. Different businesses may have similar or identical names.
 - A company's ID remains the same when additional facilities belonging to that company are recorded.
 
@@ -46,10 +47,8 @@ Facility details may need their own verification dates because different locatio
 
 ## 7. Open Design Decisions
 
-Before SQL implementation, confirm:
+Remaining decisions before SQL implementation:
 
-- Maximum lengths for the VARCHAR columns.
-- How integer company IDs will be assigned.
 - Whether company records need a separate source or verification-history table.
 - Whether ownership and facility operation should be represented as separate relationships.
 
