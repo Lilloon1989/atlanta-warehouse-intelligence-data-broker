@@ -26,6 +26,7 @@ These columns are an initial proposal and remain open for review before SQL impl
 | FACILITY_STATUS | VARCHAR(20) | — | Operating status |
 | CREATED_DATE | DATE | — | Date the facility record was created |
 | LAST_VERIFIED_DATE | DATE | — | Date the facility information was last checked |
+| SOURCE_URL | VARCHAR(500) | — | URL of the source used to support the facility information |
 
 ## 4. Facility Status
 
@@ -52,15 +53,16 @@ Status should be based on a reliable source and updated when new evidence is fou
 
 - Keep ZIP codes as text so leading zeros are preserved.
 - Collect square footage when it is available from a reliable source. If it cannot be verified, leave `SQUARE_FOOTAGE` blank (NULL); do not invent a value or present an unsupported estimate as fact.
-- Record a source and verification date for facility details as the data collection process is finalized.
+- Record at least one source URL and a verification date for each facility record. Prioritize official company websites, government/public business records, commercial real estate listings, and other reliable public sources.
+- A single SOURCE_URL is a practical starting point. If multiple sources are needed to support different facts or track source history, design a separate facility-sources table later.
 - Do not use confidential employer information or proprietary warehouse records.
 
 ## 7. Open Design Decisions
 
 - Confirm or revise the proposed columns and data types.
-- Decide how sources and verification history will be stored.
+- Decide whether multiple sources and field-level verification history require a separate table.
 - Decide whether to track the facility operator and property owner separately.
 
 ## 8. Status
 
-**Initial draft documented.** The operating-status categories and automatic facility ID assignment were approved. The remaining columns and implementation details are proposals pending review. SQL implementation has not started.
+**Initial draft documented.** The operating-status categories, automatic facility ID assignment, unknown-status rule, square-footage rule, and requirement to record a source URL were approved. The remaining columns and implementation details are proposals pending review. SQL implementation has not started.
