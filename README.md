@@ -57,7 +57,7 @@ See the detailed designs in `database-design/`:
 | `README.md` | Project overview, scope, and progress |
 | `database-design/` | Table definitions and relationship documentation |
 | `documentation/` | Research methods, data dictionary, and project notes |
-| `data/` | Permitted sample or published datasets; no confidential data |
+| `data/` | Candidate research queues and permitted sample or published datasets; no confidential data |
 | `sql/` | Database scripts after the design is reviewed |
 
 ## Data Quality and Responsible Use
@@ -82,6 +82,8 @@ See the detailed designs in `database-design/`:
 - [x] Define source categories, access date, and supported-facts description.
 - [x] Add a relationship diagram for the three-table MVP model.
 - [x] Add a data dictionary with field meanings and validation rules.
+- [x] Pull an initial 10-candidate facility research queue for Clayton County.
+- [ ] Verify candidate company-facility relationships, current status, and source permissions.
 - [ ] Review the complete data model before SQL implementation.
 - [x] Create source evaluation register and initial source-use screening.
 - [x] Document facility research and verification procedure.
