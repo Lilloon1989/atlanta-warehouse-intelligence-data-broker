@@ -30,8 +30,17 @@ The geographic scope may be refined as the dataset and customer needs become cle
 
 1. **Warehouse Companies** — company identity and official web presence.
 2. **Warehouse Facilities** — individual physical warehouse and distribution locations.
-3. **Data Sources** — where each fact was obtained.
-4. **Verification History** — when records were checked and what was confirmed.
+3. **Facility Sources** — multiple source records for each facility, including source category, URL, access date, and facts supported.
+
+## Initial Data Model
+
+- One company can be associated with many facilities.
+- Each facility belongs to one company record in the initial version.
+- Each facility can have multiple source records.
+- A source record identifies the facility it supports and the facts supported by that source.
+- A facility is not published as a researched directory entry until it has at least one source record.
+
+See the detailed designs in `database-design/`.
 
 ## Repository Structure
 
@@ -46,22 +55,26 @@ The geographic scope may be refined as the dataset and customer needs become cle
 ## Data Quality and Responsible Use
 
 - Prefer official company and government sources.
-- Record source URLs and verification dates.
-- Distinguish verified facility facts from estimates or unconfirmed information.
-- Review source terms and licensing before commercial reuse or redistribution.
+- Record source URLs, source categories, access dates, and which facts each source supports.
+- Mark operating status as unknown when reliable evidence is unavailable.
+- Leave square footage blank when it cannot be verified.
+- Investigate conflicting sources instead of silently choosing one.
+- Review source terms and licensing before commercial reuse or redistribution. Public accessibility does not automatically grant resale rights.
 - Do not include confidential employer information, personal data, credentials, or proprietary operational records.
 
 ## Current Status
 
-**Phase 1 — Database planning**
+**Phase 1 — MVP database design**
 
 - [x] Create project repository.
-- [x] Document initial Warehouse Companies table design.
-- [ ] Review and finalize Warehouse Companies table design.
-- [ ] Design Warehouse Facilities table.
-- [ ] Define company-to-facility relationships.
-- [ ] Document data sources and verification rules.
-- [ ] Review the design before writing SQL.
+- [x] Document Warehouse Companies table and initial field choices.
+- [x] Document Warehouse Facilities table and company relationship.
+- [x] Define facility status and unknown-data rules.
+- [x] Design multiple source records per facility.
+- [x] Define source categories, access date, and supported-facts description.
+- [ ] Review the complete data model before SQL implementation.
+- [ ] Confirm permitted public data sources and reuse terms.
+- [ ] Implement and test the database.
 
 ## Technology
 
@@ -69,4 +82,4 @@ The repository stores project documentation and database development files. GitH
 
 ## Project Approach
 
-This project is being developed incrementally: define the business purpose, design the data model, document decisions, validate data sources, and then implement and test the database.
+Build a useful minimum viable dataset first. Define the business purpose, document the data model, validate source permissions, implement and test the database, then collect a small verified pilot dataset before expanding coverage or adding advanced features.
