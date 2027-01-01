@@ -40,7 +40,13 @@ The geographic scope may be refined as the dataset and customer needs become cle
 - A source record identifies the facility it supports and the facts supported by that source.
 - A facility is not published as a researched directory entry until it has at least one source record.
 
-See the detailed designs in `database-design/`.
+See the detailed designs in `database-design/`:
+
+- [Warehouse data model and relationship diagram](database-design/warehouse-data-model.md)
+- [Data dictionary](database-design/data-dictionary.md)
+- [Warehouse companies](database-design/warehouse-companies.md)
+- [Warehouse facilities](database-design/warehouse-facilities.md)
+- [Facility sources](database-design/warehouse-facility-sources.md)
 
 ## Repository Structure
 
@@ -72,6 +78,8 @@ See the detailed designs in `database-design/`.
 - [x] Define facility status and unknown-data rules.
 - [x] Design multiple source records per facility.
 - [x] Define source categories, access date, and supported-facts description.
+- [x] Add a relationship diagram for the three-table MVP model.
+- [x] Add a data dictionary with field meanings and validation rules.
 - [ ] Review the complete data model before SQL implementation.
 - [ ] Confirm permitted public data sources and reuse terms.
 - [ ] Implement and test the database.
