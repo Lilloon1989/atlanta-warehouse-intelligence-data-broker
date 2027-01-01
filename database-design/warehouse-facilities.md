@@ -26,7 +26,7 @@ These columns are an initial proposal and remain open for review before SQL impl
 | FACILITY_STATUS | VARCHAR(20) | — | Operating status |
 | CREATED_DATE | DATE | — | Date the facility record was created |
 | LAST_VERIFIED_DATE | DATE | — | Date the facility information was last checked |
-| SOURCE_URL | VARCHAR(500) | — | URL of the source used to support the facility information |
+
 
 ## 4. Facility Status
 
@@ -53,8 +53,8 @@ Status should be based on a reliable source and updated when new evidence is fou
 
 - Keep ZIP codes as text so leading zeros are preserved.
 - Collect square footage when it is available from a reliable source. If it cannot be verified, leave `SQUARE_FOOTAGE` blank (NULL); do not invent a value or present an unsupported estimate as fact.
-- Record at least one source URL and a verification date for each facility record. Prioritize official company websites, government/public business records, commercial real estate listings, and other reliable public sources.
-- A single SOURCE_URL is a practical starting point. If multiple sources are needed to support different facts or track source history, design a separate facility-sources table later.
+- Each facility must have at least one source record in a separate `WAREHOUSE_FACILITY_SOURCES` table. This allows multiple sources to support one facility and records which facts each source supports.
+- Prioritize official company websites, government/public business records, commercial real estate listings, and other reliable public sources.
 - Do not use confidential employer information or proprietary warehouse records.
 
 ## 7. Open Design Decisions
@@ -65,4 +65,4 @@ Status should be based on a reliable source and updated when new evidence is fou
 
 ## 8. Status
 
-**Initial draft documented.** The operating-status categories, automatic facility ID assignment, unknown-status rule, square-footage rule, and requirement to record a source URL were approved. The remaining columns and implementation details are proposals pending review. SQL implementation has not started.
+**Initial draft documented.** The operating-status categories, automatic facility ID assignment, unknown-status rule, square-footage rule, and requirement for one or more source records per facility were approved. The remaining columns and implementation details are proposals pending review. SQL implementation has not started.
