@@ -27,7 +27,20 @@ The repository currently contains a **synthetic Clayton County-style parcel samp
 | `data/staging/warehouse_candidate_queue_synthetic.csv` | Fictional subset that passes initial discovery rules |
 | `config/dataset_registry.csv` | Register of each dataset, source, format, refresh and permission status |
 | `config/field_mapping_clayton_arcgis.csv` | Mapping from county-style fields to canonical fields |
+| `scripts/ingest_parcel_csv.py` | Reusable standard-library CSV importer and candidate filter |
 | `documentation/data-platform-architecture.md` | Data layers and entity relationships |
+
+## Run the starter importer
+
+From the repository root, with Python 3 installed, run:
+
+\`\`\`powershell
+py scripts/ingest_parcel_csv.py --input data/synthetic/clayton_parcels_raw_synthetic.csv --mapping config/field_mapping_clayton_arcgis.csv --dataset-id SYNTHETIC_CLAYTON_SAMPLE --batch-id SYN-BATCH-002 --county Clayton --state GA --output-dir data/staging/test-run
+\`\`\`
+
+The script creates three outputs in the selected folder: \`normalized_parcels.csv\`, \`warehouse_candidate_queue.csv\`, and \`data_quality_report.txt\`. It uses only Python's standard library. It does not write to a database or verify facility operations. Keep the original input unchanged.
+
+For a real source, replace the input path and use a mapping file that matches that source's actual column headers. Update the dataset registry first and confirm permission to access and use the data.
 
 ## Canonical parcel staging fields
 
