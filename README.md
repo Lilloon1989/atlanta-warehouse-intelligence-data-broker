@@ -56,7 +56,8 @@ The geographic scope may be refined as the dataset and customer needs become cle
 **Phase 1 — Database planning**
 
 - [x] Create project repository.
-- [ ] Finalize Warehouse Companies table design.
+- [x] Document initial Warehouse Companies table design.
+- [ ] Review and finalize Warehouse Companies table design.
 - [ ] Design Warehouse Facilities table.
 - [ ] Define company-to-facility relationships.
 - [ ] Document data sources and verification rules.
