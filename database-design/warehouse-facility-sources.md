@@ -49,7 +49,7 @@ Use the category that best describes the source. Do not treat a source category 
 ## 7. Open Design Decisions
 
 - Confirm whether the proposed columns and data types are appropriate.
-- Decide whether to track a separate date when each source was last rechecked.
+- `DATE_ACCESSED` is approved. It records the date the source was accessed during research. If the source is checked again later, update the date or retain a separate history record if we add source-history tracking.
 - Decide whether one source record should be allowed to support multiple facilities, or whether separate facility-source records are clearer for reporting.
 
 ## 8. Status
