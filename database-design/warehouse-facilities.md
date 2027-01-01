@@ -60,7 +60,7 @@ Status should be based on a reliable source and updated when new evidence is fou
 ## 7. Open Design Decisions
 
 - Confirm or revise the proposed columns and data types.
-- Decide whether multiple sources and field-level verification history require a separate table.
+- The separate `WAREHOUSE_FACILITY_SOURCES` table will categorize each source with `SOURCE_TYPE`; the category approach is approved.
 - Decide whether to track the facility operator and property owner separately.
 
 ## 8. Status
