@@ -4,96 +4,91 @@ A data product project focused on building a structured, verifiable directory of
 
 ## Project Goal
 
-Develop a useful warehouse intelligence dataset that can support research and business decisions for organizations such as:
+Develop a warehouse intelligence dataset for logistics/3PL providers, staffing and recruiting agencies, commercial real estate professionals, warehouse technology vendors, and supply-chain consultants.
 
-- Logistics and third-party logistics (3PL) providers
-- Staffing and recruiting agencies
-- Commercial real estate professionals
-- Warehouse technology vendors
-- Supply-chain consultants
+## Plug-and-Play Data Platform
 
-## Initial Geographic Scope
+The project is being designed so new parcel, property, business, and facility datasets can be connected through a dataset registry and field-mapping layer. New sources should map into consistent staging fields instead of forcing a redesign every time.
 
-The initial research area is the Atlanta metropolitan region. The counties under consideration are:
+**Start here:**
+1. [Plug-and-play dataset ingestion guide](documentation/plug-and-play-dataset-ingestion.md)
+2. [Data platform architecture](documentation/data-platform-architecture.md)
+3. [Canonical data dictionary](documentation/canonical-data-dictionary.md)
+4. [Dataset registry](config/dataset_registry.csv)
+5. [Clayton parcel field mapping](config/field_mapping_clayton_arcgis.csv)
 
-- Fulton
-- Clayton
-- Cobb
-- Douglas
-- Coweta
-- Henry
-- Gwinnett
+### Synthetic Clayton parcel starter kit
 
-The geographic scope may be refined as the dataset and customer needs become clearer.
+These files imitate the shape of Clayton County parcel data for learning and pipeline testing. **Every row, parcel ID, owner, address, and property value is fictional. Do not use them as real property records or sell them.**
 
-## Planned Data Domains
+- [Synthetic raw parcel file](data/synthetic/clayton_parcels_raw_synthetic.csv)
+- [Normalized staging file](data/staging/clayton_parcels_staging_synthetic.csv)
+- [Synthetic warehouse candidate queue](data/staging/warehouse_candidate_queue_synthetic.csv)
 
-1. **Warehouse Companies** — company identity and official web presence.
-2. **Warehouse Facilities** — individual physical warehouse and distribution locations.
-3. **Facility Sources** — multiple source records for each facility, including source category, URL, access date, and facts supported.
+The raw sample uses field names exposed in Clayton County's parcel GIS service, including `PARCELID`, `SITEADDRES`, `SITECITY`, `SITEZIP5`, `OWNERNME`, `ACERAGE`, `SQRFT`, `ZONE`, `LANDUSEC`, and `LANDUSED`. The county's current parcel layer exposes additional fields and geometry. See the [official parcel layer schema](https://gis.claytoncountyga.gov/server/rest/services/TYLER/Tyler_Basemap/FeatureServer/17). The County's GIS page lists a parcel feature-class fee; verify current access terms and commercial-use permissions before production ingestion.
 
-## Initial Data Model
+## Data Model
 
 - One company can be associated with many facilities.
-- Each facility belongs to one company record in the initial version.
-- Each facility can have multiple source records.
-- A source record identifies the facility it supports and the facts supported by that source.
-- A facility is not published as a researched directory entry until it has at least one source record.
+- A facility can have multiple evidence/source records.
+- Parcels and facilities are separate entities: one parcel may contain multiple facilities, and one facility may span multiple parcels.
+- Parcel owner, landlord, tenant, operator, and brand may be different organizations.
+- Parcel data is used for discovery and property context, not as proof that a warehouse is currently operating.
+- A candidate parcel is not a verified warehouse facility.
 
-See the detailed designs in `database-design/`:
-
-- [Warehouse data model and relationship diagram](database-design/warehouse-data-model.md)
-- [Data dictionary](database-design/data-dictionary.md)
-- [Warehouse companies](database-design/warehouse-companies.md)
-- [Warehouse facilities](database-design/warehouse-facilities.md)
-- [Facility sources](database-design/warehouse-facility-sources.md)
-- [Source evaluation register](documentation/source-evaluation-register.md)
-- [Facility research and verification procedure](documentation/facility-research-procedure.md)
+See [warehouse data model](database-design/warehouse-data-model.md) and [platform architecture](documentation/data-platform-architecture.md).
 
 ## Repository Structure
 
-| Folder or file | Purpose |
+| Folder | Purpose |
 |---|---|
-| `README.md` | Project overview, scope, and progress |
-| `database-design/` | Table definitions and relationship documentation |
-| `documentation/` | Research methods, data dictionary, and project notes |
-| `data/` | Candidate research queues and permitted sample or published datasets; no confidential data |
+| `database-design/` | Company, facility, source and relationship designs |
+| `config/` | Dataset registry and source-to-canonical field mappings |
+| `data/synthetic/` | Clearly labeled fictional source-shaped test data |
+| `data/staging/` | Standardized rows and candidate review queues |
+| `data/` | Research logs and candidate lists |
+| `documentation/` | Ingestion guide, architecture, data dictionaries, research and source-use controls |
 | `sql/` | Database scripts after the design is reviewed |
 
 ## Data Quality and Responsible Use
 
-- Prefer official company and government sources.
-- Record source URLs, source categories, access dates, and which facts each source supports.
-- Mark operating status as unknown when reliable evidence is unavailable.
-- Leave square footage blank when it cannot be verified.
-- Investigate conflicting sources instead of silently choosing one.
+- Preserve original source files unchanged in a raw landing area for each import batch.
+- Record source URLs, dataset dates, extraction dates, import batches, and field mappings.
+- Preserve parcel IDs and ZIP codes as text.
+- Never assume parcel owner is the warehouse operator.
+- Zoning and land-use categories are discovery clues, not proof of current operations.
+- Keep unknown values blank/unknown rather than inventing them.
 - Review source terms and licensing before commercial reuse or redistribution. Public accessibility does not automatically grant resale rights.
 - Do not include confidential employer information, personal data, credentials, or proprietary operational records.
 
 ## Current Status
 
-**Phase 1 — MVP database design and research controls**
+**Phase 1 — Data model and research controls**
+- [x] Company, facility, and source table designs.
+- [x] Facility status and evidence rules.
+- [x] Source evaluation register and facility research procedure.
+- [x] Clayton County candidate research queue and initial BGDC/STG verification logs.
 
-- [x] Create project repository.
-- [x] Document Warehouse Companies table and initial field choices.
-- [x] Document Warehouse Facilities table and company relationship.
-- [x] Define facility status and unknown-data rules.
-- [x] Design multiple source records per facility.
-- [x] Define source categories, access date, and supported-facts description.
-- [x] Add a relationship diagram for the three-table MVP model.
-- [x] Add a data dictionary with field meanings and validation rules.
-- [x] Pull an initial 10-candidate facility research queue for Clayton County.
-- [ ] Verify candidate company-facility relationships, current status, and source permissions.
-- [ ] Review the complete data model before SQL implementation.
-- [x] Create source evaluation register and initial source-use screening.
-- [x] Document facility research and verification procedure.
-- [ ] Complete source-specific commercial permission reviews before using any source in the product.
-- [ ] Implement and test the database.
+**Phase 2 — Plug-and-play dataset foundation**
+- [x] Synthetic Clayton-style raw parcel dataset.
+- [x] Canonical parcel staging sample.
+- [x] Synthetic warehouse candidate review queue.
+- [x] Dataset registry template.
+- [x] Clayton ArcGIS field mapping template.
+- [x] Ingestion guide, architecture, and canonical data dictionary.
+- [ ] Validate the starter kit against an authorized real parcel extract.
+- [ ] Build repeatable import and quality-check automation.
+- [ ] Review source licenses and commercial permissions before customer use.
+
+**Phase 3 — Database implementation**
+- [ ] Finalize the production entity model, including parcel/facility and company-role relationships.
+- [ ] Implement database tables and import process.
+- [ ] Test repeatable updates and duplicate handling.
 
 ## Technology
 
-The repository stores project documentation and database development files. GitHub is not the live database. Database implementation will be handled separately in a database environment.
+GitHub stores documentation, mappings, safe sample data, and versioned project assets. It is not the live transactional database. The database will be implemented separately. CSV files are the interim plug-and-play exchange format.
 
 ## Project Approach
 
-Build a useful minimum viable dataset first. Define the business purpose, document the data model, validate source permissions, implement and test the database, then collect a small verified pilot dataset before expanding coverage or adding advanced features.
+Start with synthetic data to test the structure, validate the process using an authorized real source extract, then build the database and scale only sources whose terms permit the intended use.
