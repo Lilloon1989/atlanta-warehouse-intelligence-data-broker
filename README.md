@@ -47,6 +47,8 @@ See the detailed designs in `database-design/`:
 - [Warehouse companies](database-design/warehouse-companies.md)
 - [Warehouse facilities](database-design/warehouse-facilities.md)
 - [Facility sources](database-design/warehouse-facility-sources.md)
+- [Source evaluation register](documentation/source-evaluation-register.md)
+- [Facility research and verification procedure](documentation/facility-research-procedure.md)
 
 ## Repository Structure
 
@@ -70,7 +72,7 @@ See the detailed designs in `database-design/`:
 
 ## Current Status
 
-**Phase 1 — MVP database design**
+**Phase 1 — MVP database design and research controls**
 
 - [x] Create project repository.
 - [x] Document Warehouse Companies table and initial field choices.
@@ -81,7 +83,9 @@ See the detailed designs in `database-design/`:
 - [x] Add a relationship diagram for the three-table MVP model.
 - [x] Add a data dictionary with field meanings and validation rules.
 - [ ] Review the complete data model before SQL implementation.
-- [ ] Confirm permitted public data sources and reuse terms.
+- [x] Create source evaluation register and initial source-use screening.
+- [x] Document facility research and verification procedure.
+- [ ] Complete source-specific commercial permission reviews before using any source in the product.
 - [ ] Implement and test the database.
 
 ## Technology
