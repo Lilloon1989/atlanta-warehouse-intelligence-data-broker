@@ -1,0 +1,24 @@
+SOURCE_FIELD,CANONICAL_FIELD,TRANSFORM_OR_RULE,REQUIRED,NOTES
+PARCELID,PARCEL_ID,TRIM_AND_PRESERVE_AS_TEXT,Y,Stable parcel key; never convert to a number.
+SITEADDRES,SITE_ADDRESS,TRIM_AND_NORMALIZE_SPACES,Y,Site address not owner mailing address.
+SITECITY,CITY,TRIM,N,Property city.
+SITEZIP5,ZIP_CODE,PRESERVE_AS_TEXT,N,Preserve leading zeros.
+OWNERNME,PARCEL_OWNER_NAME,TRIM,N,Parcel owner is not presumed to be warehouse operator.
+ACERAGE,LAND_ACRES,NUMERIC_PARSE,N,County schema spelling is ACERAGE.
+SQRFT,BUILDING_SQFT,NUMERIC_PARSE_IF_VALID,N,May be blank or non-numeric; null if unusable.
+YEARBUILT,YEAR_BUILT,INTEGER_PARSE,N,Do not infer missing year.
+ZONE,ZONING_CODE,TRIM,N,Zoning does not prove current warehouse use.
+LANDUSEC,LAND_USE_CODE,TRIM,N,Preserve source code.
+LANDUSED,LAND_USE_DESCRIPTION,TRIM,N,Use as a discovery clue only.
+STRUCTYPE,STRUCTURE_TYPE,TRIM,N,May be blank.
+ASSESSVAL,ASSESSED_VALUE,NUMERIC_PARSE_IF_VALID,N,Assessment value is not market price.
+APPRVAL,APPRAISED_VALUE,NUMERIC_PARSE_IF_VALID,N,Preserve source meaning; don't conflate with sale price.
+BUSCODE1DESC,BUSINESS_USE_DESCRIPTION_1,TRIM,N,Can help identify commercial/industrial usage.
+BUSCODE2DESC,BUSINESS_USE_DESCRIPTION_2,TRIM,N,Secondary use description.
+SALEDATE,LAST_SALE_DATE,DATE_PARSE_IF_VALID,N,Source date may vary in format.
+SALEPRICE,LAST_SALE_PRICE,NUMERIC_PARSE_IF_VALID,N,Historical sale price only.
+PSTLADDRES,OWNER_MAILING_ADDRESS,TRIM,N,Do not substitute for property address.
+PSTLCITY,OWNER_MAILING_CITY,TRIM,N,Mailing city.
+PSTLSTATE,OWNER_MAILING_STATE,UPPERCASE,N,Mailing state.
+PSTLZIP5,OWNER_MAILING_ZIP,PRESERVE_AS_TEXT,N,Mailing ZIP.
+OBJECTID,SOURCE_OBJECT_ID,PRESERVE_AS_TEXT,N,Source-system object ID; not the durable parcel key.
