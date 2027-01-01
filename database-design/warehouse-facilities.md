@@ -51,7 +51,7 @@ Status should be based on a reliable source and updated when new evidence is fou
 ## 6. Data Quality
 
 - Keep ZIP codes as text so leading zeros are preserved.
-- Square footage may be unknown; do not invent or estimate it without clearly labeling the estimate and its source.
+- Collect square footage when it is available from a reliable source. If it cannot be verified, leave `SQUARE_FOOTAGE` blank (NULL); do not invent a value or present an unsupported estimate as fact.
 - Record a source and verification date for facility details as the data collection process is finalized.
 - Do not use confidential employer information or proprietary warehouse records.
 
