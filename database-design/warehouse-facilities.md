@@ -36,6 +36,8 @@ The database will track a facility's operating status using these values:
 - `PERMANENTLY_CLOSED` — no longer operating
 - `UNKNOWN` — current status has not been confirmed
 
+**Verification rule (approved):** If reliable information cannot confirm whether a facility is operating, set `FACILITY_STATUS` to `UNKNOWN`. Do not assume a facility is active just because it appears in a directory or an old source.
+
 Status should be based on a reliable source and updated when new evidence is found. A facility with an unknown status should not be presented as confirmed active.
 
 ## 5. Company-to-Facility Relationship
