@@ -2,56 +2,62 @@
 
 ## 1. Purpose
 
-This table stores the sources used to support information about warehouse facilities. A facility can have multiple source records, and each source record belongs to one facility.
+This table records the public sources used to support facts about warehouse facilities. A facility can have multiple source records. Each source record is linked to one facility.
 
-## 2. Proposed Table Name
+## 2. Table Name
 
 `WAREHOUSE_FACILITY_SOURCES`
 
-## 3. Proposed Columns
+## 3. MVP Columns
 
-| Column | Proposed data type | Key | Purpose |
+| Column | Data type | Key | Purpose |
 |---|---|---|---|
 | SOURCE_ID | INTEGER (automatically generated) | Primary Key | Unique identifier for each source record |
-| FACILITY_ID | INTEGER | Foreign Key | Facility supported by this source |
+| FACILITY_ID | INTEGER | Foreign Key | Links the source to one facility |
 | SOURCE_TYPE | VARCHAR(50) | — | Category describing the source |
-| SOURCE_URL | VARCHAR(500) | — | Web address of the source |
-| DATE_ACCESSED | DATE | — | Date the source was accessed |
-| INFORMATION_SUPPORTED | VARCHAR(500) | — | Short description of the facts supported by this source |
+| SOURCE_URL | VARCHAR(500) | — | Direct URL of the page or record used |
+| DATE_ACCESSED | DATE | — | Date the source was last accessed during research |
+| INFORMATION_SUPPORTED | VARCHAR(500) | — | Facts supported by the source, such as address, status, or square footage |
 
-These are proposed fields and data types for review; they are not yet implemented.
+These fields are the recommended first version. The database implementation will determine the exact syntax for automatic ID generation and any platform-specific constraints.
 
-## 4. Approved Source Type Categories
+## 4. Source Type Categories
+
+Use one of these standardized categories:
 
 - `OFFICIAL_COMPANY_WEBSITE`
 - `GOVERNMENT_RECORD`
 - `COMMERCIAL_REAL_ESTATE_LISTING`
 - `NEWS_ARTICLE`
+- `PUBLIC_DATASET`
 - `OTHER`
 
-Use the category that best describes the source. Do not treat a source category alone as proof that every fact on the page is accurate.
+The category describes the source's origin; it does not automatically certify the accuracy of every fact on the page.
 
-## 5. Relationships
+## 5. Relationship and Recording Rules
 
-- Each source record has its own `SOURCE_ID`.
-- `FACILITY_ID` links the source record to `WAREHOUSE_FACILITIES`.
+- `SOURCE_ID` is unique and automatically generated.
+- `FACILITY_ID` references `WAREHOUSE_FACILITIES.FACILITY_ID`.
 - One facility can have multiple source records.
-- Each source record supports one facility; the same URL may be recorded separately for another facility if it supports that facility too.
+- Each source record is associated with one facility. If one webpage supports multiple facilities, create a separate source record for each facility.
+- Store the direct page URL, not just the website's home page, whenever possible.
+- `INFORMATION_SUPPORTED` must identify which facility facts the source supports.
+- Every facility must have at least one source record before it is published as a researched directory entry. This rule will be checked by the data-entry/review process.
 
-## 6. Data Quality and Responsible Use
+## 6. Verification and Data Quality
 
-- Record the date the source was accessed.
-- Describe which information the source supports, such as address, facility type, operating status, or square footage.
-- Prefer official company websites and authoritative public records where possible.
+- `DATE_ACCESSED` records the date the source was checked. Update it when the source is checked again.
+- `WAREHOUSE_FACILITIES.LAST_VERIFIED_DATE` records the latest date the facility record as a whole was reviewed.
+- Do not use a source to support a fact it does not contain.
+- Prefer official company pages and authoritative government records for company identity, address, and operating status. Use property listings for property details such as advertised square footage, while labeling the source appropriately.
+- If sources conflict, do not silently choose one. Recheck the information, document the conflict in the review notes, and avoid presenting the disputed fact as confirmed until resolved.
 - Check source terms and reuse permissions before commercial redistribution. Publicly accessible does not automatically mean unrestricted for resale.
-- Do not use confidential employer information or proprietary warehouse records.
+- Never include confidential employer information or proprietary warehouse records.
 
-## 7. Open Design Decisions
+## 7. Deferred Features
 
-- Confirm whether the proposed columns and data types are appropriate.
-- `DATE_ACCESSED` is approved. It records the date the source was accessed during research. If the source is checked again later, update the date or retain a separate history record if we add source-history tracking.
-- Decide whether one source record should be allowed to support multiple facilities, or whether separate facility-source records are clearer for reporting.
+The first version will not maintain a full audit trail of every historical source change. If customers later need historical evidence, add a source-verification history table rather than overwriting past events.
 
 ## 8. Status
 
-**Initial design documented.** The use of multiple source records per facility and the `SOURCE_TYPE` category approach were approved. Column details remain proposals pending review. SQL implementation has not started.
+**MVP design recommended and documented.** Multiple sources per facility, source categories, access dates, and a description of supported facts are included. SQL implementation has not started.
